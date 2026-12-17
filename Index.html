@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Fighters | Battle Arena</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080a13;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, #68143d55, transparent 40%),
+    radial-gradient(ellipse at 80% 60%, #1549a855, transparent 40%);
+  z-index: -1;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 7%;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #ff365d;
+}
+
+.nav-tag {
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.tag {
+  color: #ff5373;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+  animation: fadeIn 1s ease;
+}
+
+h1 {
+  font-size: clamp(48px, 11vw, 100px);
+  font-weight: 1000;
+  line-height: .95;
+  letter-spacing: -4px;
+  text-shadow: 0 0 35px #ff174455;
+}
+
+h1 span {
+  color: #ff365d;
+}
+
+.subtitle {
+  margin-top: 22px;
+  color: #aaa;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.fighters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.fighter {
+  width: 125px;
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25px;
+  font-size: 75px;
+  background: linear-gradient(145deg,#261322,#111827);
+  border: 1px solid #ff365d66;
+  box-shadow: 0 0 35px #ff174422;
+  animation: float 3s ease-in-out infinite;
+}
+
+.fighter.blue {
+  background: linear-gradient(145deg,#102744,#101323);
+  border-color: #318aff77;
+  animation-delay: .5s;
+}
+
+.vs {
+  font-size: 27px;
+  font-weight: 900;
+  color: #ff365d;
+  font-style: italic;
+}
+
+.play {
+  padding: 17px 55px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#ff1744,#ff6548);
+  color: white;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 30px #ff174466;
+  transition: .3s;
+}
+
+.play:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 45px #ff1744aa;
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.info span {
+  color: #ff536f;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid #ffffff12;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+#arena {
+  display: none;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+#arena h2 {
+  font-size: 35px;
+  color: #ff365d;
+  margin-bottom: 20px;
+}
+
+#arena p {
+  color: #aaa;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.back {
+  background: transparent;
+  border: 1px solid #ff365d;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:500px) {
+  nav { padding: 20px; }
+  .fighters { gap: 12px; }
+  .fighter { width: 100px; height: 120px; font-size: 60px; }
+  .info { gap: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">ULTIMATE<span>FIGHTERS</span></div>
+  <div class="nav-tag">BATTLE ARENA</div>
+</nav>
+
+<main id="home">
+  <section class="hero">
+
+    <div class="tag">THE ULTIMATE COMBAT EXPERIENCE</div>
+
+    <h1>CHOOSE.<br><span>FIGHT.</span><br>CONQUER.</h1>
+
+    <p class="subtitle">
+      ENTER THE ARENA. PROVE YOUR STRENGTH.
+    </p>
+
+    <div class="fighters">
+      <div class="fighter">🥷</div>
+      <div class="vs">VS</div>
+      <div class="fighter blue">🥋</div>
+    </div>
+
+    <button class="play" onclick="startGame()">
+      ⚔ PLAY NOW
+    </button>
+
+    <div class="info">
+      <div><span>01</span> PLAYER MODE</div>
+      <div><span>02</span> UNIQUE FIGHTERS</div>
+      <div><span>03</span> EPIC BATTLES</div>
+    </div>
+
+  </section>
+</main>
+
+<section id="arena">
+  <h2>THE ARENA AWAITS!</h2>
+  <p>
+    Your fighting arena is being built.<br>
+    The next development stage will bring your fighters to life!
+  </p>
+  <button class="back" onclick="goHome()">← BACK TO HOME</button>
+</section>
+
+<footer>
+  ULTIMATE FIGHTERS © 2026 | BUILT FOR CHAMPIONS
+</footer>
+
+<script>
+function startGame() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("arena").style.display = "block";
+  window.scrollTo(0,0);
+}
+
+function goHome() {
+  document.getElementById("arena").style.display = "none";
+  document.getElementById("home").style.display = "block";
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
