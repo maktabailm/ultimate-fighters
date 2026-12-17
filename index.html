@@ -3,282 +3,326 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Fighters | Battle Arena</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>THE LAST ARROW</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #080a13;
-  color: white;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 30%, #68143d55, transparent 40%),
-    radial-gradient(ellipse at 80% 60%, #1549a855, transparent 40%);
-  z-index: -1;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 7%;
-  border-bottom: 1px solid #ffffff12;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.logo span {
-  color: #ff365d;
-}
-
-.nav-tag {
-  color: #aaa;
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-.hero {
-  min-height: 75vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 50px 20px;
-}
-
-.tag {
-  color: #ff5373;
-  font-size: 11px;
-  letter-spacing: 5px;
-  margin-bottom: 25px;
-  animation: fadeIn 1s ease;
-}
-
-h1 {
-  font-size: clamp(48px, 11vw, 100px);
-  font-weight: 1000;
-  line-height: .95;
-  letter-spacing: -4px;
-  text-shadow: 0 0 35px #ff174455;
-}
-
-h1 span {
-  color: #ff365d;
-}
-
-.subtitle {
-  margin-top: 22px;
-  color: #aaa;
-  letter-spacing: 2px;
-  font-size: 13px;
-}
-
-.fighters {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-  margin: 40px 0;
-}
-
-.fighter {
-  width: 125px;
-  height: 145px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 25px;
-  font-size: 75px;
-  background: linear-gradient(145deg,#261322,#111827);
-  border: 1px solid #ff365d66;
-  box-shadow: 0 0 35px #ff174422;
-  animation: float 3s ease-in-out infinite;
-}
-
-.fighter.blue {
-  background: linear-gradient(145deg,#102744,#101323);
-  border-color: #318aff77;
-  animation-delay: .5s;
-}
-
-.vs {
-  font-size: 27px;
-  font-weight: 900;
-  color: #ff365d;
-  font-style: italic;
-}
-
-.play {
-  padding: 17px 55px;
-  border: none;
-  border-radius: 8px;
-  background: linear-gradient(90deg,#ff1744,#ff6548);
-  color: white;
-  font-weight: 900;
-  letter-spacing: 2px;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 0 0 30px #ff174466;
-  transition: .3s;
-}
-
-.play:hover {
-  transform: scale(1.07);
-  box-shadow: 0 0 45px #ff1744aa;
-}
-
-.info {
-  display: flex;
-  justify-content: center;
-  gap: 35px;
-  flex-wrap: wrap;
-  margin-top: 35px;
-  color: #888;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.info span {
-  color: #ff536f;
-}
-
-footer {
-  padding: 25px;
-  text-align: center;
-  border-top: 1px solid #ffffff12;
-  color: #666;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-#arena {
-  display: none;
-  text-align: center;
-  padding: 70px 20px;
-}
-
-#arena h2 {
-  font-size: 35px;
-  color: #ff365d;
-  margin-bottom: 20px;
-}
-
-#arena p {
-  color: #aaa;
-  line-height: 1.8;
-  margin-bottom: 25px;
-}
-
-.back {
-  background: transparent;
-  border: 1px solid #ff365d;
-  color: white;
-  padding: 12px 25px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width:500px) {
-  nav { padding: 20px; }
-  .fighters { gap: 12px; }
-  .fighter { width: 100px; height: 120px; font-size: 60px; }
-  .info { gap: 18px; }
-}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#101914;color:#fff;font-family:Arial,sans-serif;touch-action:none}
+#game{position:fixed;inset:0}
+#hud{position:fixed;top:0;left:0;width:100%;padding:18px;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 2px 8px #000}
+.brand{font-size:17px;letter-spacing:4px;font-weight:800}
+.stats{display:flex;gap:18px;text-align:right;font-size:12px;color:#d8e5d8}
+.stats strong{display:block;color:white;font-size:20px;margin-top:4px}
+#crosshair{position:fixed;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #000}
+#crosshair:before{width:1px;height:22px;left:10px}
+#crosshair:after{height:1px;width:22px;top:10px}
+#bottom{position:fixed;bottom:0;left:0;width:100%;padding:18px 20px 25px;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
+#wind{font-size:12px;color:#dce8dc;text-shadow:0 2px 5px #000}
+#wind strong{display:block;font-size:17px;margin-top:5px}
+#shoot{pointer-events:auto;border:1px solid #d5c49a;background:linear-gradient(145deg,#b49a68,#725b37);color:white;border-radius:50%;width:90px;height:90px;font-size:12px;font-weight:bold;letter-spacing:2px;box-shadow:0 5px 25px #0008;touch-action:none}
+#shoot:active{transform:scale(.95);background:#d0b27c}
+#powerWrap{position:absolute;left:50%;bottom:35px;transform:translateX(-50%);width:120px;text-align:center;font-size:10px;letter-spacing:2px;color:#fff;text-shadow:0 2px 5px #000}
+#power{height:5px;background:#ffffff55;margin-top:8px;border-radius:5px;overflow:hidden}
+#powerFill{height:100%;width:0;background:#d9c18c}
+#message{position:fixed;left:50%;top:23%;transform:translateX(-50%);font-size:22px;letter-spacing:3px;text-align:center;text-shadow:0 3px 10px #000;opacity:0;transition:opacity .3s;pointer-events:none}
+#help{position:fixed;left:50%;bottom:125px;transform:translateX(-50%);font-size:10px;letter-spacing:1px;color:#ffffffaa;text-align:center;white-space:nowrap;text-shadow:0 2px 5px #000}
+#loading{position:fixed;inset:0;background:#101914;display:grid;place-items:center;z-index:5;letter-spacing:4px;font-size:13px}
+@media(min-width:800px){#shoot{width:105px;height:105px}#bottom{padding:25px 40px}}
 </style>
 </head>
-
 <body>
+<div id="game"></div>
+<div id="loading">PREPARING THE FOREST...</div>
+<div id="hud">
+ <div><div class="brand">THE LAST ARROW</div><div style="font-size:9px;letter-spacing:3px;color:#d6c69f;margin-top:6px">WILDERNESS ARCHERY</div></div>
+ <div class="stats">
+  <div>SCORE<strong id="score">0</strong></div>
+  <div>ARROWS<strong id="arrows">0</strong></div>
+  <div>HITS<strong id="hits">0</strong></div>
+ </div>
+</div>
+<div id="crosshair"></div>
+<div id="message"></div>
+<div id="bottom">
+ <div id="wind">WIND <strong id="windText">→ 2.4 m/s</strong></div>
+ <div id="powerWrap">DRAW POWER<div id="power"><div id="powerFill"></div></div></div>
+ <button id="shoot">HOLD<br>TO DRAW</button>
+</div>
+<div id="help">DRAG TO AIM · HOLD TO DRAW · RELEASE TO SHOOT</div>
 
-<nav>
-  <div class="logo">ULTIMATE<span>FIGHTERS</span></div>
-  <div class="nav-tag">BATTLE ARENA</div>
-</nav>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-<main id="home">
-  <section class="hero">
+const container=document.getElementById('game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9eafad);
+scene.fog=new THREE.FogExp2(0x9eafad,0.012);
 
-    <div class="tag">THE ULTIMATE COMBAT EXPERIENCE</div>
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,500);
+camera.position.set(0,1.7,5);
+scene.add(camera);
 
-    <h1>CHOOSE.<br><span>FIGHT.</span><br>CONQUER.</h1>
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+container.appendChild(renderer.domElement);
 
-    <p class="subtitle">
-      ENTER THE ARENA. PROVE YOUR STRENGTH.
-    </p>
+// Lighting
+scene.add(new THREE.HemisphereLight(0xdde8e5,0x35412c,2));
+const sun=new THREE.DirectionalLight(0xffe2b5,3);
+sun.position.set(-35,55,20);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-45;sun.shadow.camera.right=45;
+sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;
+scene.add(sun);
 
-    <div class="fighters">
-      <div class="fighter">🥷</div>
-      <div class="vs">VS</div>
-      <div class="fighter blue">🥋</div>
-    </div>
+// Materials
+const groundMat=new THREE.MeshStandardMaterial({color:0x40513a,roughness:1});
+const barkMat=new THREE.MeshStandardMaterial({color:0x49382b,roughness:1});
+const leafMats=[
+ new THREE.MeshStandardMaterial({color:0x243e2d,roughness:1}),
+ new THREE.MeshStandardMaterial({color:0x304c35,roughness:1}),
+ new THREE.MeshStandardMaterial({color:0x3c593b,roughness:1})
+];
 
-    <button class="play" onclick="startGame()">
-      ⚔ PLAY NOW
-    </button>
+// Ground
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),groundMat);
+ground.rotation.x=-Math.PI/2;ground.position.y=0;
+ground.receiveShadow=true;scene.add(ground);
 
-    <div class="info">
-      <div><span>01</span> PLAYER MODE</div>
-      <div><span>02</span> UNIQUE FIGHTERS</div>
-      <div><span>03</span> EPIC BATTLES</div>
-    </div>
-
-  </section>
-</main>
-
-<section id="arena">
-  <h2>THE ARENA AWAITS!</h2>
-  <p>
-    Your fighting arena is being built.<br>
-    The next development stage will bring your fighters to life!
-  </p>
-  <button class="back" onclick="goHome()">← BACK TO HOME</button>
-</section>
-
-<footer>
-  ULTIMATE FIGHTERS © 2026 | BUILT FOR CHAMPIONS
-</footer>
-
-<script>
-function startGame() {
-  document.getElementById("home").style.display = "none";
-  document.getElementById("arena").style.display = "block";
-  window.scrollTo(0,0);
+// Mountains
+for(let i=0;i<13;i++){
+ const h=18+Math.random()*24;
+ const mountain=new THREE.Mesh(
+  new THREE.ConeGeometry(12+Math.random()*12,h,5),
+  new THREE.MeshStandardMaterial({color:i%2?0x64746c:0x53675d,roughness:1})
+ );
+ mountain.position.set((i-6)*22,h/2-2,-95-Math.random()*30);
+ mountain.rotation.y=Math.random();
+ scene.add(mountain);
 }
 
-function goHome() {
-  document.getElementById("arena").style.display = "none";
-  document.getElementById("home").style.display = "block";
-  window.scrollTo(0,0);
+// Forest trees
+function tree(x,z,s=1){
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.35*s,5*s,7),barkMat);
+ trunk.position.set(x,2.5*s,z);trunk.castShadow=true;scene.add(trunk);
+ for(let j=0;j<3;j++){
+  const crown=new THREE.Mesh(new THREE.ConeGeometry((2.2-j*.35)*s,4.5*s,7),leafMats[(j+Math.floor(Math.random()*3))%3]);
+  crown.position.set(x,(5+j*1.5)*s,z);
+  crown.castShadow=true;scene.add(crown);
+ }
 }
+for(let i=0;i<95;i++){
+ let x=(Math.random()-.5)*100;
+ let z=-8-Math.random()*95;
+ if(Math.abs(x)<7 && z>-45)continue;
+ tree(x,z,.65+Math.random()*.8);
+}
+
+// Target stand
+const targetGroup=new THREE.Group();
+targetGroup.position.set(0,1.8,-34);
+scene.add(targetGroup);
+const boardMat=new THREE.MeshStandardMaterial({color:0xc6b58e,roughness:.9});
+const board=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.13,64),boardMat);
+board.rotation.x=Math.PI/2;
+board.castShadow=true;targetGroup.add(board);
+
+const ringColors=[0x252525,0xf3eee0,0x2582a4,0xd4472e,0xe7b83e];
+const radii=[.88,.68,.49,.3,.13];
+radii.forEach((r,i)=>{
+ const ring=new THREE.Mesh(
+  new THREE.TorusGeometry(r,.065,10,64),
+  new THREE.MeshStandardMaterial({color:ringColors[i],roughness:.65})
+ );
+ ring.position.z=.09+i*.002;
+ targetGroup.add(ring);
+});
+const targetStand=new THREE.Mesh(new THREE.BoxGeometry(.12,2.8,.12),barkMat);
+targetStand.position.set(0,-1.7,-.15);targetGroup.add(targetStand);
+
+// Bow, mounted in the first-person camera view
+const bowGroup=new THREE.Group();
+camera.add(bowGroup);
+bowGroup.position.set(.72,-.65,-1.45);
+bowGroup.rotation.z=-.08;
+
+const wood=new THREE.MeshStandardMaterial({color:0x80512d,roughness:.34,metalness:.05});
+const darkWood=new THREE.MeshStandardMaterial({color:0x34261c,roughness:.45});
+const stringMat=new THREE.MeshStandardMaterial({color:0xd9d0b9,roughness:.7});
+
+const bowCurve=new THREE.QuadraticBezierCurve3(
+ new THREE.Vector3(0,-.62,0),
+ new THREE.Vector3(-.3,0,.04),
+ new THREE.Vector3(0,.62,0)
+);
+const bow=new THREE.Mesh(new THREE.TubeGeometry(bowCurve,32,.045,10,false),wood);
+bowGroup.add(bow);
+
+const grip=new THREE.Mesh(new THREE.CylinderGeometry(.075,.085,.32,12),darkWood);
+grip.position.set(0,0,.015);bowGroup.add(grip);
+
+const stringGeo=new THREE.BufferGeometry().setFromPoints([
+ new THREE.Vector3(0,-.62,0),new THREE.Vector3(0,0,.02),new THREE.Vector3(0,.62,0)
+]);
+const bowString=new THREE.Line(stringGeo,stringMat);
+bowGroup.add(bowString);
+
+// Arrow geometry
+function makeArrow(){
+ const g=new THREE.Group();
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.25,8),wood);
+ shaft.rotation.x=Math.PI/2;shaft.position.z=-.625;g.add(shaft);
+ const tip=new THREE.Mesh(new THREE.ConeGeometry(.035,.13,8),new THREE.MeshStandardMaterial({color:0xaaaeb1,metalness:.8,roughness:.25}));
+ tip.rotation.x=-Math.PI/2;tip.position.z=-1.31;g.add(tip);
+ for(let i=0;i<3;i++){
+  const fin=new THREE.Mesh(new THREE.BoxGeometry(.09,.012,.18),new THREE.MeshStandardMaterial({color:0xddd6c2,roughness:.7}));
+  fin.position.set(0,.035,-.13);
+  fin.rotation.z=i*Math.PI*2/3;g.add(fin);
+ }
+ return g;
+}
+const previewArrow=makeArrow();
+previewArrow.position.set(0,0,.04);
+bowGroup.add(previewArrow);
+
+// Aim and shooting
+let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0;
+let drawing=false,drawStart=0,power=0;
+let score=0,shots=0,hits=0;
+let wind=(Math.random()-.5)*5;
+let projectiles=[];
+const gravity=new THREE.Vector3(0,-9.81,0);
+
+function updateAim(){
+ camera.rotation.order='YXZ';
+ camera.rotation.y=yaw;
+ camera.rotation.x=pitch;
+}
+function setMessage(t){
+ const m=document.getElementById('message');
+ m.textContent=t;m.style.opacity=1;
+ clearTimeout(setMessage.timer);
+ setMessage.timer=setTimeout(()=>m.style.opacity=0,1300);
+}
+function updateStats(){
+ document.getElementById('score').textContent=score;
+ document.getElementById('arrows').textContent=shots;
+ document.getElementById('hits').textContent=hits;
+}
+function startDraw(){
+ if(drawing)return;
+ drawing=true;drawStart=performance.now();
+}
+function releaseArrow(){
+ if(!drawing)return;
+ drawing=false;
+ power=Math.min(1,(performance.now()-drawStart)/1500);
+ document.getElementById('powerFill').style.width='0%';
+ const arrow=makeArrow();
+ scene.add(arrow);
+ const origin=new THREE.Vector3();
+ camera.getWorldPosition(origin);
+ const direction=new THREE.Vector3();
+ camera.getWorldDirection(direction);
+ arrow.position.copy(origin).add(direction.clone().multiplyScalar(.8));
+ arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,-1),direction);
+ const speed=22+power*38;
+ projectiles.push({
+  mesh:arrow,
+  velocity:direction.multiplyScalar(speed),
+  age:0,
+  hit:false
+ });
+ shots++;updateStats();
+}
+const shoot=document.getElementById('shoot');
+shoot.addEventListener('pointerdown',e=>{e.preventDefault();startDraw()});
+shoot.addEventListener('pointerup',e=>{e.preventDefault();releaseArrow()});
+shoot.addEventListener('pointercancel',releaseArrow);
+shoot.addEventListener('contextmenu',e=>e.preventDefault());
+
+// Drag to aim
+renderer.domElement.addEventListener('pointerdown',e=>{
+ dragging=true;lastX=e.clientX;lastY=e.clientY;
+});
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ const dx=e.clientX-lastX,dy=e.clientY-lastY;
+ lastX=e.clientX;lastY=e.clientY;
+ yaw-=dx*.004;
+ pitch-=dy*.004;
+ pitch=Math.max(-.65,Math.min(.65,pitch));
+ updateAim();
+});
+
+// Arrow physics and target collision
+const targetCenter=new THREE.Vector3(0,1.8,-34);
+function updateProjectiles(dt){
+ for(let i=projectiles.length-1;i>=0;i--){
+  const p=projectiles[i];
+  const previous=p.mesh.position.clone();
+  p.age+=dt;
+  p.velocity.add(gravity.clone().multiplyScalar(dt));
+  p.velocity.x+=wind*.025*dt;
+  p.mesh.position.add(p.velocity.clone().multiplyScalar(dt));
+  if(p.velocity.lengthSq()>.01){
+   p.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,-1),p.velocity.clone().normalize());
+  }
+
+  // Check collision with the target face
+  if(previous.z>-34 && p.mesh.position.z<=-34){
+   const point=p.mesh.position;
+   const dx=point.x-targetCenter.x;
+   const dy=point.y-targetCenter.y;
+   const distance=Math.sqrt(dx*dx+dy*dy);
+   if(distance<1.05){
+    let points=distance<.14?10:distance<.32?8:distance<.52?6:distance<.72?4:2;
+    score+=points;hits++;updateStats();
+    setMessage(points===10?'PERFECT SHOT · 10':`TARGET HIT · ${points} POINTS`);
+    scene.remove(p.mesh);projectiles.splice(i,1);continue;
+   }
+  }
+  if(p.age>6 || p.mesh.position.y<-.5 || p.age>5){
+   scene.remove(p.mesh);projectiles.splice(i,1);
+  }
+ }
+}
+
+// A little atmospheric movement
+let time=0;
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.035);
+ time+=dt;
+ if(drawing){
+  power=Math.min(1,(performance.now()-drawStart)/1500);
+  document.getElementById('powerFill').style.width=(power*100)+'%';
+  previewArrow.position.z=.04+power*.27;
+ }
+ bowGroup.position.y=-.65+Math.sin(time*1.2)*.008;
+ updateProjectiles(dt);
+ renderer.render(scene,camera);
+}
+const clock=new THREE.Clock();
+
+document.getElementById('windText').textContent=(wind>=0?'→ ':'← ')+Math.abs(wind).toFixed(1)+' m/s';
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+});
+updateAim();
+animate();
+document.getElementById('loading').style.display='none';
+setMessage('THE FOREST IS YOURS');
 </script>
-
 </body>
 </html>
